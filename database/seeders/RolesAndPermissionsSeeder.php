@@ -28,6 +28,11 @@ class RolesAndPermissionsSeeder extends Seeder
             'ticket.delete',
             'ticket.assign',
             'ticket.close',
+            'user.create',
+            'user.delete',
+            'user.update',
+            'user.assign',
+            'user.view'
         ];
 
         foreach ($permissions as $permission) {
@@ -44,5 +49,8 @@ class RolesAndPermissionsSeeder extends Seeder
 
         $user = Role::firstOrCreate(['name' => 'internal_client']);
         $user->givePermissionTo(['ticket.view', 'ticket.create']);
+
+        $god = Role::firstOrCreate(['name' => 'god']);
+        $god->givePermissionTo(Permission::all());
     }
 }
