@@ -10,12 +10,12 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create("table_calls", function (Blueprint $table) {
+        Schema::create("calls", function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger("sector_id");
-            $table->foreign("sector_id")->references("id")->on("table_sector");
+            $table->foreign("sector_id")->references("id")->on("sector");
             $table->unsignedBigInteger("user_id");
-            $table->foreign("user_id")->references("id")->on("table_users");
+            $table->foreign("user_id")->references("id")->on("users");
             $table->text("description");
             $table->date("create_at");
             $table->enum("status", ["open", "close", "analyzing"]);

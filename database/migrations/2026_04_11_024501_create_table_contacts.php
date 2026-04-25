@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create("table_contacts", function (Blueprint $table) {
+        Schema::create("contacts", function (Blueprint $table) {
             $table->id();
             $table->string("number", 15)->unique();
             $table->boolean("is_whatsapp");
@@ -18,7 +18,7 @@ return new class extends Migration {
             $table
                 ->foreign("user_id")
                 ->references("id")
-                ->on("table_users")
+                ->on("users")
                 ->onDelete("cascade")
                 ->onUpdate("cascade");
             $table->softDeletes();
