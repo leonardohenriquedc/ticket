@@ -1,13 +1,10 @@
 <x-app-layout>
-    <x-slot name="header">
+        <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
+            {{ __('Novo Chamado') }}
         </h2>
     </x-slot>
-
-
-
-<div>
+<div class="mt-4">
     <form action="{{ route('open-call') }}" method="POST" class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md">
     @csrf
 
@@ -18,10 +15,9 @@
         </label>
         <select name="sector" id="setor" 
             class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
-            <option value="">Selecione um setor</option>
-            <option value="financeiro">Financeiro</option>
-            <option value="rh">RH</option>
-            <option value="ti">TI</option>
+            @foreach ($sectors as $sector)
+                <option value="{{ $sector->id }}">{{ $sector->name }}</option>
+            @endforeach
         </select>
     </div>
 

@@ -12,7 +12,10 @@ class CallController extends Controller
 {
 
     public function newCall(){
-        return view('open_call');
+
+        $sectors = Sector::all();
+
+        return view('open-call', compact('sectors'));
     }
 
     public function create(Request $request){
