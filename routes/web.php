@@ -3,6 +3,8 @@
 use App\Http\Controllers\CallController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Calls;
+use App\Models\Status;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -15,6 +17,8 @@ Route::get('/dashboard', function () {
 
 Route::get('/open-call', [CallController::class, 'newCall'])->middleware('auth')->name('open-call');
 Route::post('/open-call', [CallController::class, 'create'])->middleware('auth');
+
+Route::get('/view-calls', [CallController::class, 'index'])->middleware('auth')->name('view-calls');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

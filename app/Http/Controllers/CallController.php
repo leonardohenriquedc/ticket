@@ -7,6 +7,7 @@ use App\Models\Sector;
 use App\Models\Status;
 use DateTime;
 use Illuminate\Http\Request;
+use Psy\CommandArgumentCompletionAware;
 
 class CallController extends Controller
 {
@@ -18,13 +19,23 @@ class CallController extends Controller
         return view('open-call', compact('sectors'));
     }
 
+    public function index(Request $request){
+        $user = $request->user();
+
+        $calls = Calls::where([
+            'user_id' => $user->id
+        ])->get();
+
+        return view('view-calls', compact('calls'));
+    }
+
     public function create(Request $request){
         $sector = $request->input('sector');
         $description = $request->input('description');
 
         $user = $request->user();
 
-        $sector = Sector::where('name', $sector)->first();
+        $sector = Sector::where('id', $sector)->first();
 
         if(!$sector) {
             return redirect("/");
@@ -33,11 +44,16 @@ class CallController extends Controller
         $call = Calls::create([
             'sector_id' => $sector->id,
             'user_id' => $user->id,
-            'status' => Status::OPEN,
-            'description' => 'Alguma descrição',
+            'status' => Status::OPEN->value,
+            'description' => $description,
         ]);
 
         $call->save();
+
+        // validação extra de segurança
+        if (!$call || !$call->id) {
+            abort(500, 'Erro ao salvar o chamado.');
+        }
 
         return view('dashboard');
     }
