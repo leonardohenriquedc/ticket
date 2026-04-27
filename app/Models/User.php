@@ -13,7 +13,9 @@ use Illuminate\Notifications\Notifiable;
 use App\Models\Calls;
 use App\Models\Contacts;
 
-#[Fillable(["name", "email", "password"])]
+use Spatie\Permission\Traits\HasRoles;
+
+#[Fillable(["name", "cpf", "email", "password"])]
 #[Hidden(["password", "remember_token"])]
 class User extends Authenticatable
 {
@@ -25,6 +27,9 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    use HasRoles;
+    
     protected function casts(): array
     {
         return [
