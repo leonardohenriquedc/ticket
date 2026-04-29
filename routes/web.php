@@ -17,6 +17,9 @@ Route::get('/dashboard', function () {
 
 Route::get('/open-call', [CallController::class, 'newCall'])->middleware('auth')->name('open-call');
 Route::post('/open-call', [CallController::class, 'create'])->middleware('auth');
+Route::delete('/delete-call/{id}', [CallController::class, 'delete'])->middleware('auth')->name('delete-call');
+Route::get('/view-call/{id}', [CallController::class, 'viewCall'])->middleware('auth')->name('view-call');
+Route::post('/update-call/{id}', [CallController::class, 'update'])->middleware('auth')->name('update-call');
 
 Route::get('/view-calls', [CallController::class, 'index'])->middleware('auth')->name('view-calls');
 

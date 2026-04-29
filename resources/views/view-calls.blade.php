@@ -41,6 +41,24 @@
                                         <td class="px-4 py-2 text-sm text-gray-800">
                                             {{ \Carbon\Carbon::parse($call->created_at)->format('d/m/Y H:i') }}
                                         </td>
+                                        <!-- {{ auth()->user()->hasRole('admin') ? 'SIM' : 'NAO' }} -->
+                                        @if (auth()->user()->hasRole('admin') || auth()->user()->hasRole('god'))    
+                                            <td>
+                                                <form action="{{ route('delete-call', $call->id) }}" method="POST">
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button 
+                                                        class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                                        Deletar
+                                                    </button>
+                                                </form>
+                                            </td>
+                                            <td>
+                                                <a href="{{ route('view-call', $call->id) }}" 
+                                                    class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Atualizar</a>
+                                            </td>
+                                        @endif
                                     </tr>
                                 @endforeach
                             </tbody>

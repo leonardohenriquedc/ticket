@@ -19,6 +19,13 @@ class CallController extends Controller
         return view('open-call', compact('sectors'));
     }
 
+    public function viewCall($id){
+
+        $call = Calls::with('sector', 'user')->findOrFail($id);
+
+        return view('view-call', compact('call'));
+    }
+
     public function index(Request $request){
         $user = $request->user();
 
@@ -56,5 +63,28 @@ class CallController extends Controller
         }
 
         return view('dashboard');
+    }
+
+    public function update($id, Request $request){
+        $call = Calls::findOrFail($id);
+
+        $description = $request->input('description');
+        $status = $request->input('status');
+        $statusEnum = Status::tryFrom($status) ?? Status::ANALYZING;
+
+        $call->update([
+            'status' => $statusEnum,
+            'description' => $description
+        ]);
+
+        return view('dashboard');
+    }
+
+    public function delete($id){
+
+        $call = Calls::findOrFail($id);
+        $call->delete();
+
+        return redirect()->route('dashboard');
     }
 }
