@@ -27,11 +27,11 @@ class Calls extends Model
 
     public function user()
     {
-        return $this->hasMany(User::class, "id", "userId");
+        return $this->belongsTo(User::class);
     }
 
     public function sector()
     {
-        return $this->belongsTo(Sector::class, "id", "sectorId");
+        return $this->belongsTo(Sector::class);
     }
 }

@@ -40,7 +40,7 @@ class User extends Authenticatable
 
     public function calls()
     {
-        return $this->belongsTo(Calls::class);
+        return $this->hasMany(Calls::class);
     }
 
     public function contacts()

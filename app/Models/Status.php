@@ -5,6 +5,6 @@ namespace App\Models;
 enum Status: string
 {
     case OPEN = "open";
-    case CLOSE = "close";
+    case CLOSED = "closed";
     case ANALYZING = "analyzing";
 }
