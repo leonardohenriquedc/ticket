@@ -17,13 +17,25 @@ class DatabaseSeeder extends Seeder
     {
         User::factory(10)->create();
 
-        User::factory()->create([
+        $user = User::factory()->create([
             'name' => 'Leonardo',
             'email' => 'leodamascenodev@proton.me',
             'cpf' => '12345678956',
             'password' => 'LeonardoPHP18@'
         ]);
 
+        $user = User::find(11);
+
+        $userClient = User::factory()->create([
+            'name' => 'Jonas',
+            'email' => 'jonas@mail.com',
+            'cpf' => '78965356842',
+            'password' => 'jonas18@'
+        ]);
+
         $this->call(RolesAndPermissionsSeeder::class);
+
+        $userClient->assignRole('internal_client');
+        $user->assignRole('god');
     }
 }
