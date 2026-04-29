@@ -23,7 +23,10 @@ class CallController extends Controller
 
         $call = Calls::with('sector', 'user')->findOrFail($id);
 
-        return view('view-call', compact('call'));
+        $sectors = Sector::all();
+        $status = Status::cases();
+
+        return view('view-call', compact('call', 'sectors', 'status'));
     }
 
     public function index(Request $request){

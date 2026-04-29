@@ -31,12 +31,13 @@
                         <label class="block text-sm font-medium text-gray-700">
                             Setor
                         </label>
-                        <input 
-                            type="text" 
-                            name="sector" 
-                            value="{{ $call->sector->name }}"
-                            class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        >
+                        <select name="sector" id="setor" 
+                            class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            <option value="{{ $call->sector->name }}" selected>{{ $call->sector->name }}</option>
+                            @foreach ($sectors as $sector)
+                                <option value="{{ $sector->id }}">{{ $sector->name }}</option>
+                            @endforeach
+                        </select>
                     </div>
 
                     <!-- Descrição -->
@@ -56,12 +57,19 @@
                         <label class="block text-sm font-medium text-gray-700">
                             Status
                         </label>
-                        <input 
-                            type="text" 
-                            name="status" 
-                            value="{{ $call->status }}"
-                            class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        >
+                        <select name="status" id="status" 
+                            class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                            
+                            @foreach ($status as $statusValue)
+                                <option 
+                                    value="{{ $statusValue->value }}"
+                                    @selected($statusValue->value === $call->status->value)
+                                >
+                                    {{ ucfirst($statusValue->value) }}
+                                </option>
+                            @endforeach
+
+                        </select>
                     </div>
 
                     <!-- Criado em -->
