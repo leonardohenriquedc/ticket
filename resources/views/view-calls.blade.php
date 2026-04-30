@@ -31,7 +31,7 @@
                                         </td>
 
                                         <td class="px-4 py-2 text-sm text-gray-800">
-                                            {{ $call->name }}
+                                            {{ $call->user->name }}
                                         </td>
 
                                         <td class="px-4 py-2 text-sm text-gray-800">

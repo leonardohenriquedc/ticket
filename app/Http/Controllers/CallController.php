@@ -32,9 +32,9 @@ class CallController extends Controller
     public function index(Request $request){
         $user = $request->user();
 
-        $calls = Calls::where([
-            'user_id' => $user->id
-        ])->get();
+        $calls = $user->hasRole('admin') || $user->hasRole('god')
+            ? Calls::paginate(10)
+            : Calls::where('user_id', $user->id)->paginate(10);
 
         return view('view-calls', compact('calls'));
     }
@@ -88,6 +88,6 @@ class CallController extends Controller
         $call = Calls::findOrFail($id);
         $call->delete();
 
-        return redirect()->route('dashboard');
+        return redirect()->route('view-calls');
     }
 }
