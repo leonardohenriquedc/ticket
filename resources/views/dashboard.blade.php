@@ -16,12 +16,17 @@
                         Abrir Chamado
                     </a>
 
-                    <!-- Botão Ver Chamados -->
                     <a href="{{ route('view-calls') }}"
                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg shadow">
                         Ver Chamados
                     </a>
 
+                    @if (auth()->user()->hasRole('admin') || auth()->user()->hasRole('god'))
+                        <a href="{{ route('view-sectors') }}"
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg shadow">
+                            Ver Setores
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>
