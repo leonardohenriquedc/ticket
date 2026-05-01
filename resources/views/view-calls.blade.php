@@ -19,6 +19,7 @@
                                     <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">ID</th>
                                     <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Nome</th>
                                     <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Descrição</th>
+                                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Status</th>
                                     <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Data do Ocorrido</th>
                                 </tr>
                             </thead>
@@ -36,6 +37,9 @@
 
                                         <td class="px-4 py-2 text-sm text-gray-800">
                                             {{ $call->description }}
+                                        </td>
+                                        <td class="px-4 py-2 text-sm text-gray-800">
+                                            {{ $call->status->value }}
                                         </td>
 
                                         <td class="px-4 py-2 text-sm text-gray-800">
