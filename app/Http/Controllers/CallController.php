@@ -90,4 +90,19 @@ class CallController extends Controller
 
         return redirect()->route('view-calls');
     }
+
+
+    public function reopen($id, Request $request){
+        $user = $request->user();
+
+        $call = Calls::findOrFail($id);
+
+        if(!$user->hasRole('admin') && $user->id !== $call->user_id){
+            abort(403, 'Sem permissão');
+        }
+
+        $call->update(['status' => Status::OPEN]);
+
+        return redirect()->route('view-calls');
+    }
 }

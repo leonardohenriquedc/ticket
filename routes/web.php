@@ -20,13 +20,16 @@ Route::middleware('auth')->group(function(){
     Route::get('/open-call', [CallController::class, 'newCall'])->name('open-call');
     Route::post('/open-call', [CallController::class, 'create']);
     Route::get('/view-calls', [CallController::class, 'index'])->name('view-calls');
-    });
+    Route::get('/reopen-call/{id}', [CallController::class, 'reopen'])->name('reopen-call');
+});
     
     Route::middleware(['auth', 'role:admin|god'])->group(function(){
         
         Route::get('/view-call/{id}', [CallController::class, 'viewCall'])->name('view-call');
         Route::delete('/delete-call/{id}', [CallController::class, 'delete'])->name('delete-call');
         Route::post('/update-call/{id}', [CallController::class, 'update'])->name('update-call');
+
+
 
         Route::get('/create-view/', [SectorController::class, 'newSector'])->name('create-sector');
         Route::post('/create-view', [SectorController::class, 'create'])->name('create-sector');
